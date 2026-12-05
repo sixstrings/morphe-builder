@@ -1,6 +1,6 @@
 Reddit-Morphe: 2026.40.0  
-YT-Music-Morphe: 21.35.448  
-YouTube-Morphe: 9.35.54  
+YT-Music-Morphe: 9.35.54  
+YouTube-Morphe: 21.35.448  
 
 Install [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube, YouTube Music and Reddit APKs  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach YouTube and YouTube Music modules from the Play Store
