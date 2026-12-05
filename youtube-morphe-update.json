@@ -1,6 +1,6 @@
 {
-  "version": "21.30.216 (patches 2.4.0.mpp)",
-  "versionCode": 90,
-  "zipUrl": "https://github.com/sixstrings/morphe-builder/releases/download/90/youtube-morphe-module-v21.30.216-all.zip",
+  "version": "9.35.54 (patches 2.5.0.mpp)",
+  "versionCode": 92,
+  "zipUrl": "https://github.com/sixstrings/morphe-builder/releases/download/92/youtube-morphe-module-v9.35.54-all.zip",
   "changelog": "https://raw.githubusercontent.com/sixstrings/morphe-builder/update/build.md"
 }

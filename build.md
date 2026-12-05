@@ -1,8 +1,10 @@
-GooglePhotos: 7.92.0.977185651  
+Reddit-Morphe: 2026.40.0  
+YT-Music-Morphe: 21.35.448  
+YouTube-Morphe: 9.35.54  
 
 Install [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root YouTube, YouTube Music and Reddit APKs  
 Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach YouTube and YouTube Music modules from the Play Store
   
-CLI: MorpheApp/morphe-desktop-2.4.0-all.jar
-Patches: RookieEnough/patches-1.6.6.mpp
-[Changelog](https://github.com/RookieEnough/De-Vanced/releases/tag/v1.6.6)  
+CLI: MorpheApp/morphe-desktop-2.6.3-all.jar
+Patches: MorpheApp/patches-2.5.0.mpp
+[Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)  
