@@ -2,7 +2,8 @@ name: CI
 on:
   workflow_dispatch:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7 1-23/2 * * *"
+      timezone: "Europe/Berlin"
 
 jobs:
   check:
