@@ -38,7 +38,7 @@ build-mode = "both"
 patcher-args = "-e 'Custom branding' -OappIcon=original"
 
 [Reddit-Morphe]
-enabled = "false"
+enabled = "true"
 app-name = "Reddit"
 rv-brand = "Morphe"
 build-mode = "apk"
