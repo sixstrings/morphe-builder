@@ -3,7 +3,7 @@ parallel-jobs = 1
 
 # DeVanced
 [GooglePhotos]
-enabled = "false" 
+enabled = "true" 
 build-mode = "both"
 patches-source = "RookieEnough/De-Vanced"
 cli-source = "MorpheApp/morphe-cli"
@@ -38,7 +38,7 @@ build-mode = "both"
 patcher-args = "-e 'Custom branding' -OappIcon=original"
 
 [Reddit-Morphe]
-enabled = "true"
+enabled = "false"
 app-name = "Reddit"
 rv-brand = "Morphe"
 build-mode = "apk"
