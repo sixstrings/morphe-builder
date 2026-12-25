@@ -1,6 +1,6 @@
 {
-  "version": "8.2.1.1030128190 (patches 1.7.0.mpp)",
-  "versionCode": 95,
-  "zipUrl": "https://github.com/sixstrings/morphe-builder/releases/download/95/googlephotos-morphe-module-v8.2.1.1030128190-all.zip",
+  "version": "8.2.1.1030128190 (patches 1.8.0.mpp)",
+  "versionCode": 96,
+  "zipUrl": "https://github.com/sixstrings/morphe-builder/releases/download/96/googlephotos-morphe-module-v8.2.1.1030128190-all.zip",
   "changelog": "https://raw.githubusercontent.com/sixstrings/morphe-builder/update/build.md"
 }
