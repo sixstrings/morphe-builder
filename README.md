@@ -35,7 +35,7 @@ Use [Obtainium](https://github.com/ImranR98/Obtainium) to install and update APK
 A configuration file is provided for quick and easy setup.
 
 - Install the latest [Obtainium](https://github.com/ImranR98/Obtainium) version.
-- Import [obtanium-sixstrings-config.json](https://xdaforums.com/attachments/obtainium-sixstrings-config-json.6342022/?hash=50c4f2b0596df8194076054649dba330).
+- Import [obtanium-sixstrings-config.json](https://xdaforums.com/attachments/obtainium-sixstrings-config-json.6430619/).
 - Install or update your APKs.
 
 ### Root users
