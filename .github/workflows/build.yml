@@ -197,10 +197,20 @@ jobs:
 
           MSG="${MSG:0:4000}"
 
-          curl -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TG_CHAT}" \
-            --data-urlencode "text=${MSG}" \
-            --data-urlencode "parse_mode=Markdown" \
-            --data-urlencode "disable_web_page_preview=true"
+          curl \
+          --fail-with-body \
+          --retry 5 \
+          --retry-all-errors \
+          --retry-delay 5 \
+          --connect-timeout 15 \
+          --max-time 60 \
+          --request POST \
+          "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+          --data-urlencode "chat_id=${TG_CHAT}" \
+          --data-urlencode "text=${MSG}" \
+          --data-urlencode "parse_mode=Markdown" \
+          --data-urlencode "disable_web_page_preview=true"
 
           echo "✅ Telegram message sent"
+
+          
