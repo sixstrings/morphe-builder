@@ -1,0 +1,105 @@
+name: Send existing release to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release-Tag, der an Telegram gesendet werden soll"
+        required: true
+        default: "98"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  send-to-telegram:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send release to Telegram
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT_PROD }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+
+          RELEASE="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}")"
+
+          RELEASE_NAME="$(jq -r '.name // .tag_name' <<< "$RELEASE")"
+          RELEASE_BODY="$(
+            jq -r '.body // ""' <<< "$RELEASE" |
+              sed \
+                -e 's/^\* \*\*/↪ \*\*/g' \
+                -e 's/^\* `/↪ \*\*/g' \
+                -e 's/`/\*/g' \
+                -e 's/^\* /↪ /g' \
+                -e 's/\*\*/\*/g' \
+                -e 's/###//g' \
+                -e 's/^- /↪ /g' \
+                -e '/^==/d'
+          )"
+
+          APKS=""
+          MODULES=""
+
+          while IFS=$'\t' read -r NAME URL BYTES; do
+            [[ -n "$NAME" ]] || continue
+
+            SIZE="$(numfmt --to=iec --suffix=B "$BYTES")"
+            LINE="📦 [$NAME]($URL) ($SIZE)"
+
+            case "$NAME" in
+              *.apk)
+                APKS+="${APKS:+$'\n'}$LINE"
+                ;;
+              *.zip)
+                MODULES+="${MODULES:+$'\n'}$LINE"
+                ;;
+            esac
+          done < <(
+            jq -r '.assets[]? | [.name, .browser_download_url, (.size | tostring)] | @tsv' \
+              <<< "$RELEASE"
+          )
+
+          SOURCE_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$RELEASE_TAG"
+
+          MSG="🚀 *${RELEASE_NAME} — Release ${RELEASE_TAG}*
+
+          *📝 Release Notes*
+          ${RELEASE_BODY}
+
+          *📥 Downloads*
+
+          🧩 *Modules*
+          ${MODULES:-None}
+
+          📱 *APKs*
+          ${APKS:-None}
+
+          🔧 *Source*
+          ${SOURCE_URL}"
+
+          MSG="${MSG:0:4000}"
+
+          RESPONSE="$(
+            curl \
+              --fail-with-body \
+              --retry 5 \
+              --retry-all-errors \
+              --retry-delay 5 \
+              --connect-timeout 15 \
+              --max-time 60 \
+              --request POST \
+              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TG_CHAT}" \
+              --data-urlencode "text=${MSG}" \
+              --data-urlencode "parse_mode=Markdown" \
+              --data-urlencode "disable_web_page_preview=true"
+          )"
+
+          jq -e '.ok == true' <<< "$RESPONSE" >/dev/null
+          echo "✅ Telegram message sent for release ${RELEASE_TAG}"
